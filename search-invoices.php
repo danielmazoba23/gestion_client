@@ -2,7 +2,7 @@
 session_start();
 error_reporting(0);
 include('includes/dbconnection.php');
-if (strlen($_SESSION['clientmsuid']==0)) {
+if (strlen($_SESSION['clientmsaid']==0)) {
   header('location:logout.php');
   } else{
   	?>
@@ -57,7 +57,7 @@ if (strlen($_SESSION['clientmsuid']==0)) {
   }  ?> </p>
 
   
-							 <div class="form-group"> <label for="exampleInputEmail1">Search by Invoice Number or Billing Number</label> <input id="searchdata" type="text" name="searchdata" required="true" class="form-control">
+							 <div class="form-group"> <label for="exampleInputEmail1">Search by Invoice Number or Billing Number or Client Name or Company name</label> <input id="searchdata" type="text" name="searchdata" required="true" class="form-control">
 						
 							<br>
 							  <button type="submit" name="search" class="btn btn-primary btn-sm">Search</button> </form> 
@@ -80,7 +80,7 @@ $sdata=$_POST['searchdata'];
 									    <tbody>
 									    	<?php
 $sql="select distinct tblclient.ContactName,tblclient.CompanyName,tblinvoice.BillingId,tblinvoice.PostingDate from  tblclient   
-	join tblinvoice on tblclient.ID=tblinvoice.Userid  where tblinvoice.BillingId like '%$sdata%'";
+	join tblinvoice on tblclient.ID=tblinvoice.Userid  where tblinvoice.BillingId like '%$sdata%' || tblclient.ContactName like '%$sdata%' ||  tblclient.CompanyName like '%$sdata%'";
 $query = $dbh -> prepare($sql);
 $query->execute();
 $results=$query->fetchAll(PDO::FETCH_OBJ);
@@ -97,14 +97,15 @@ foreach($results as $row)
 									        <td><?php  echo htmlentities($row->ContactName);?></td>
 									         <td><?php  echo htmlentities($row->PostingDate);?></td> 
 									         
-									        <td><a href="view-invoice.php?invoiceid=<?php  echo $row->BillingId;?>" target="_blank" class="btn btn-primary">View</a></td>
+									        <td><a href="view-invoice.php?invoiceid=<?php  echo $row->BillingId;?>" target="_blank" class="btn btn-primary btn-sm">View</a></td>
 									     </tr>
-									     <?php $cnt=$cnt+1;}} else{ ?>
+									     <?php $cnt=$cnt+1;}} else { ?>
 									     	<tr>
-									     		<th colspan="6" style="color:red !important; font-size:15px;">No Record Found</th>
+									     		<th colspan="6" style="color:red !important; font-size:16px;">No Record Found</th>
 									     	</tr>
 
-									     <?php }} ?>
+									     	<?php 
+									     }} ?>
 									     </tbody> </table> 
 							</div>
 

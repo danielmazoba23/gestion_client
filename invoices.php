@@ -2,7 +2,7 @@
 session_start();
 error_reporting(0);
 include('includes/dbconnection.php');
-if (strlen($_SESSION['clientmsuid']==0)) {
+if (strlen($_SESSION['clientmsaid']==0)) {
   header('location:logout.php');
   } else{
   	?>
@@ -60,11 +60,9 @@ if (strlen($_SESSION['clientmsuid']==0)) {
 									   </thead>
 									    <tbody>
 									    	<?php
-									    	$uid=$_SESSION['clientmsuid'];
 $sql="select distinct tblclient.ContactName,tblclient.CompanyName,tblinvoice.BillingId,tblinvoice.PostingDate from  tblclient   
-	join tblinvoice on tblclient.ID=tblinvoice.Userid  where tblinvoice.Userid=:uid";
+	join tblinvoice on tblclient.ID=tblinvoice.Userid  order by tblinvoice.ID desc";
 $query = $dbh -> prepare($sql);
-$query->bindParam(':uid',$uid,PDO::PARAM_STR);
 $query->execute();
 $results=$query->fetchAll(PDO::FETCH_OBJ);
 
@@ -80,7 +78,7 @@ foreach($results as $row)
 									        <td><?php  echo htmlentities($row->ContactName);?></td>
 									         <td><?php  echo htmlentities($row->PostingDate);?></td> 
 									         
-									        <td><a href="view-invoice.php?invoiceid=<?php  echo $row->BillingId;?>" class="btn btn-primary" target="_blank">View</a></td>
+									        <td><a href="view-invoice.php?invoiceid=<?php  echo $row->BillingId;?>" class="btn btn-info btn-sm">View</a></td>
 									     </tr>
 									     <?php $cnt=$cnt+1;}} ?>
 									     </tbody> </table> 
